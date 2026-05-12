@@ -1,0 +1,269 @@
+---
+const skillGroups = [
+  {
+    category: "Systems & OS",
+    icon: "🖥️",
+    skills: ["Windows Server 2008R2 / 2012 / 2016", "Windows 10 / 11", "Linux"]
+  },
+  {
+    category: "Networking",
+    icon: "🌐",
+    skills: ["LAN / WAN / VLAN", "Structured Cabling (RJ45)", "Switching & Routing", "UPS Systems"]
+  },
+  {
+    category: "Databases",
+    icon: "🗄️",
+    skills: ["SQL Server 2008 / 2012", "Database Administration", "Backup & Recovery"]
+  },
+  {
+    category: "Virtualization",
+    icon: "⚙️",
+    skills: ["VMware vSphere / ESXi"]
+  },
+  {
+    category: "Applications",
+    icon: "📦",
+    skills: ["Active Directory", "FIFO Queue Systems", "Biometric Systems", "Web-based Applications"]
+  },
+  {
+    category: "Programming",
+    icon: "💻",
+    skills: ["Java", "C#", "Delphi", "Flutter (learning)", "Python (learning)"]
+  }
+];
+
+const languages = [
+  { lang: "Arabic", level: "Native", pct: 100 },
+  { lang: "French", level: "Good (B2)", pct: 75 },
+  { lang: "English", level: "Good (B2)", pct: 75 },
+  { lang: "German", level: "Learning (B1/B2)", pct: 45 }
+];
+
+const softSkills = [
+  { name: "Teamwork", icon: "🤝" },
+  { name: "Time Management", icon: "⏱️" },
+  { name: "Leadership", icon: "🎯" },
+  { name: "Communication", icon: "💬" },
+  { name: "Critical Thinking", icon: "🧠" }
+];
+
+const education = [
+  {
+    degree: "Master of Science – Software Engineering",
+    school: "Hassiba Ben Bouali University, Chlef",
+    year: "2023 – 2024"
+  },
+  {
+    degree: "Engineering Diploma – Computer Science",
+    school: "Hassiba Ben Bouali University, Chlef",
+    year: "2004 – 2009"
+  }
+];
+---
+
+<section class="skills-section" id="skills">
+  <div class="section-inner">
+
+    <div class="section-header">
+      <span class="section-label">Expertise</span>
+      <h2>Skills & Languages</h2>
+      <p>Technologies, tools, and languages I work with.</p>
+    </div>
+
+    <div class="skills-grid">
+      {skillGroups.map((group) => (
+        <div class="skill-group">
+          <h3><span class="group-icon">{group.icon}</span>{group.category}</h3>
+          <ul>
+            {group.skills.map(skill => (
+              <li><span class="skill-dot"></span>{skill}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="bottom-row">
+      <div class="languages-card">
+        <h3 class="card-title">🌍 Languages</h3>
+        <div class="lang-list">
+          {languages.map(l => (
+            <div class="lang-item">
+              <div class="lang-top">
+                <span class="lang-name">{l.lang}</span>
+                <span class="lang-level">{l.level}</span>
+              </div>
+              <div class="lang-bar">
+                <div class="lang-fill" style={`width: ${l.pct}%`}></div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="right-col">
+        <div class="soft-card">
+          <h3 class="card-title">💡 Soft Skills</h3>
+          <div class="soft-list">
+            {softSkills.map(s => (
+              <span class="soft-item"><span>{s.icon}</span>{s.name}</span>
+            ))}
+          </div>
+        </div>
+
+        <div class="edu-card">
+          <h3 class="card-title">🎓 Education</h3>
+          {education.map(e => (
+            <div class="edu-item">
+              <p class="edu-degree">{e.degree}</p>
+              <p class="edu-school">{e.school}</p>
+              <span class="edu-year">{e.year}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .skills-section { padding: 6rem 2rem; border-top: 1px solid var(--border); }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .section-header p { color: var(--muted); font-size: 1rem; }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .skill-group {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.4rem;
+  }
+
+  .skill-group h3 {
+    font-family: var(--font-head);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .group-icon { font-size: 0.95rem; }
+
+  ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .skill-dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    opacity: 0.6;
+  }
+
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .card-title {
+    font-family: var(--font-head);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+
+  .languages-card, .soft-card, .edu-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+
+  .lang-list { display: flex; flex-direction: column; gap: 1rem; }
+  .lang-item { display: flex; flex-direction: column; gap: 0.4rem; }
+  .lang-top { display: flex; justify-content: space-between; }
+  .lang-name { font-size: 0.88rem; color: var(--text); }
+  .lang-level { font-size: 0.75rem; color: var(--muted); }
+  .lang-bar {
+    height: 4px;
+    background: var(--bg-card2);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .lang-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 100px;
+    opacity: 0.7;
+  }
+
+  .right-col { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .soft-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .soft-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--muted);
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.75rem;
+    border-radius: 100px;
+  }
+
+  .edu-item { margin-bottom: 1rem; }
+  .edu-item:last-child { margin-bottom: 0; }
+  .edu-degree { font-size: 0.88rem; color: var(--text); font-weight: 500; margin-bottom: 0.2rem; }
+  .edu-school { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.35rem; }
+  .edu-year {
+    font-size: 0.72rem;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid rgba(0,229,160,0.2);
+    padding: 0.15rem 0.6rem;
+    border-radius: 100px;
+  }
+
+  @media (max-width: 650px) {
+    .bottom-row { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,0 +1,140 @@
+---
+const projects = [
+  {
+    title: "Municipal Network Infrastructure",
+    desc: "Design and administration of the full IT infrastructure of the Municipality of Chlef, covering user management, networking, server administration, and system deployment across all departments.",
+    tags: ["LAN/WAN/VLAN", "Windows Server", "Active Directory"],
+    icon: "🏛️",
+    status: "Production"
+  },
+  {
+    title: "Biometric ID Systems Infrastructure",
+    desc: "Deployment and operation of biometric infrastructure across multiple branch offices for passport and national ID identification systems, integrated with government web applications.",
+    tags: ["Biometrics", "Web Integration", "20+ Clients"],
+    icon: "🪪",
+    status: "Production"
+  },
+  {
+    title: "Civil Registry Digitalization",
+    desc: "Planning and implementation of a network for digitizing and archiving over 300 civil registry books containing more than 500,000 records. Centralized database management under Windows Server 2008 R2.",
+    tags: ["SQL Server", "Digitalization", "500K+ Records"],
+    icon: "📚",
+    status: "Completed"
+  },
+  {
+    title: "10-Branch Municipal Network",
+    desc: "Conceived and deployed a network infrastructure connecting 10 municipal branch offices, ensuring stable and reliable communication between all locations.",
+    tags: ["Routing", "Switching", "Structured Cabling"],
+    icon: "🌐",
+    status: "Completed"
+  },
+  {
+    title: "UPS & FIFO Queue System",
+    desc: "Deployed structured cabling with 3 distribution cabinets and 70+ RJ45 ports, installed a 30 kVA UPS system, and implemented a FIFO citizen queue management system.",
+    tags: ["USV/UPS", "FIFO", "Infrastructure"],
+    icon: "⚡",
+    status: "Completed"
+  },
+  {
+    title: "Linux Administration Lab",
+    desc: "Personal server lab environment for testing services, virtualization with VMware ESXi and Proxmox, networking, and automation using Ansible and Bash scripting.",
+    tags: ["Linux", "VMware ESXi", "Ansible"],
+    icon: "🐧",
+    status: "Ongoing"
+  }
+];
+---
+
+<section class="projects-section" id="projects">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Work</span>
+      <h2>Projects</h2>
+      <p>Key infrastructure and systems projects delivered over 15 years.</p>
+    </div>
+
+    <div class="projects-grid">
+      {projects.map((project) => (
+        <div class="project-card">
+          <div class="project-top">
+            <span class="project-icon">{project.icon}</span>
+            <span class={`project-status status-${project.status.toLowerCase()}`}>{project.status}</span>
+          </div>
+          <h3>{project.title}</h3>
+          <p>{project.desc}</p>
+          <div class="project-tags">
+            {project.tags.map(tag => (
+              <span class="tag">{tag}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects-section { padding: 6rem 2rem; border-top: 1px solid var(--border); }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .section-header p { color: var(--muted); font-size: 1rem; }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .project-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .project-card:hover { border-color: rgba(0,229,160,0.25); transform: translateY(-3px); }
+  .project-top { display: flex; justify-content: space-between; align-items: center; }
+  .project-icon { font-size: 1.5rem; }
+  .project-status {
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+  }
+  .status-production { background: rgba(0,229,160,0.12); color: var(--accent); border: 1px solid rgba(0,229,160,0.2); }
+  .status-ongoing { background: rgba(99,153,255,0.1); color: #6399ff; border: 1px solid rgba(99,153,255,0.2); }
+  .status-completed { background: rgba(255,255,255,0.05); color: var(--muted); border: 1px solid var(--border); }
+  .project-card h3 {
+    font-family: var(--font-head);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .project-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; flex: 1; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .tag {
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+  }
+</style>

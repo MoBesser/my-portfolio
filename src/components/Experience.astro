@@ -1,0 +1,221 @@
+---
+const experiences = [
+  {
+    title: "Head of Network & Database Administration",
+    org: "Municipality of Chlef",
+    period: "2021 – Present",
+    current: true,
+    points: [
+      "Full responsibility for network and database administration of the municipality.",
+      "Strategic planning and operational management of IT infrastructure across all administrative departments."
+    ]
+  },
+  {
+    title: "Biometric Infrastructure Specialist",
+    org: "Municipality of Chlef",
+    period: "2016 – 2021",
+    current: false,
+    points: [
+      "Deployment, expansion, and operation of biometric infrastructure for passport and national ID identification systems.",
+      "Integration of multiple web applications and management of over 20 client systems."
+    ]
+  },
+  {
+    title: "Municipal Branch Network Connectivity",
+    org: "Municipality of Chlef",
+    period: "2014 – 2015",
+    current: false,
+    points: [
+      "Design and deployment of network infrastructure connecting 10 municipal branch offices.",
+      "Ensured stable and reliable communication between all locations."
+    ]
+  },
+  {
+    title: "Technical Lead – Network Infrastructure",
+    org: "Municipality of Chlef",
+    period: "2012 – 2014",
+    current: false,
+    points: [
+      "Led deployment of structured network infrastructure with 3 distribution cabinets and over 70 RJ45 ports.",
+      "Installed a 30 kVA UPS system for power stability.",
+      "Implemented a FIFO queue management system for efficient citizen reception."
+    ]
+  },
+  {
+    title: "Technical Lead – IT Infrastructure",
+    org: "Municipality of Chlef",
+    period: "2010 – 2012",
+    current: false,
+    points: [
+      "Built and operated the municipality's first local IT infrastructure.",
+      "Digitized and archived over 300 civil registry books with more than 500,000 records.",
+      "Administered a network of 50+ client PCs with centralized DB management under Windows Server 2008 R2."
+    ]
+  }
+];
+---
+
+<section class="exp-section" id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <span class="section-label">Career</span>
+      <h2>Experience</h2>
+      <p>15+ years of IT infrastructure in public-sector environments.</p>
+    </div>
+
+    <div class="timeline">
+      {experiences.map((exp, i) => (
+        <div class="timeline-item">
+          <div class="timeline-left">
+            <span class={`timeline-dot ${exp.current ? 'dot-active' : ''}`}></span>
+            {i < experiences.length - 1 && <div class="timeline-line"></div>}
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-top">
+              <div>
+                <h3>{exp.title}</h3>
+                <p class="timeline-org">{exp.org}</p>
+              </div>
+              <span class={`timeline-period ${exp.current ? 'period-active' : ''}`}>{exp.period}</span>
+            </div>
+            <ul>
+              {exp.points.map(point => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .exp-section {
+    padding: 6rem 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .section-inner { max-width: 1000px; margin: 0 auto; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: var(--font-head);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .section-header p { color: var(--muted); font-size: 1rem; }
+
+  .timeline { display: flex; flex-direction: column; }
+
+  .timeline-item {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  .timeline-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+
+  .timeline-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--border);
+    border: 2px solid var(--bg-card);
+    flex-shrink: 0;
+    z-index: 1;
+  }
+
+  .dot-active {
+    background: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-dim);
+  }
+
+  .timeline-line {
+    width: 1px;
+    flex: 1;
+    background: var(--border);
+    margin: 4px 0;
+    min-height: 24px;
+  }
+
+  .timeline-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    flex: 1;
+    transition: border-color 0.2s;
+  }
+
+  .timeline-card:hover { border-color: rgba(0,229,160,0.2); }
+
+  .timeline-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  h3 {
+    font-family: var(--font-head);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+  }
+
+  .timeline-org { font-size: 0.82rem; color: var(--accent); opacity: 0.8; }
+
+  .timeline-period {
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: var(--bg-card2);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.65rem;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .period-active {
+    background: var(--accent-dim);
+    border-color: rgba(0,229,160,0.25);
+    color: var(--accent);
+  }
+
+  ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+
+  li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    opacity: 0.5;
+    font-size: 0.75rem;
+    top: 2px;
+  }
+</style>
